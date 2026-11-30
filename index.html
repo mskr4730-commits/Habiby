@@ -1,0 +1,1120 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية حب خاصة ❤️</title>
+    <!-- تحميل مكتبة Tailwind CSS للتنسيق المتجاوب السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- تحميل خطوط عربية دافئة (Amiri للرسائل والعناوين، Cairo للنصوص والواجهة) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* تنسيقات الخطوط والخلفية العنابية الوردية الدافئة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #3a1226, #170811 58%, #0a0307 100%);
+            color: #fff1f2;
+            overflow-x: hidden;
+        }
+        .font-serif-ar {
+            font-family: 'Amiri', serif;
+        }
+
+        /* حركة القلوب العائمة في الخلفية */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-12vh) translateX(24px) scale(1.15) rotate(15deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.35));
+        }
+
+        /* اهتزاز لطيف عند إدخال بيانات خاطئة */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* كروت زجاجية ناعمة بلمسة ذهبية ووردية */
+        .glass-card {
+            background: rgba(58, 18, 38, 0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        /* بطاقات أسباب الحب القابلة للقلب */
+        .flip-card {
+            perspective: 1000px;
+            height: 185px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-500 selection:text-white">
+
+    <!-- حاوية القلوب المتحركة في الخلفية -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- شريط التنبيهات العائم للمالك -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-gradient-to-r from-rose-600 to-amber-600 text-white px-6 py-3 rounded-full shadow-2xl font-bold text-sm border border-amber-200/30 transition-all duration-300"></div>
+
+    <!-- 1. شاشة تسجيل الدخول الرومانسية للزائر -->
+    <div id="login-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div id="login-card" class="glass-card w-full max-w-md rounded-3xl p-8 text-center space-y-6">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-400 rounded-full flex items-center justify-center shadow-lg shadow-rose-600/40 animate-pulse">
+                <i class="fa-solid fa-heart text-3xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="font-serif-ar text-3xl font-bold text-rose-100">أهلاً بيكي في عالمنا ❤️</h1>
+                <p class="text-amber-200/85 text-sm mt-1">لقبك الغالي عندي + تاريخنا المميز اللي بدأنا فيه حكايتنا ✨</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4 text-right">
+                <div>
+                    <label for="username-input" class="block text-xs text-rose-200 mb-1.5 mr-1">اسم المستخدم</label>
+                    <div class="relative">
+                        <input type="text" id="username-input" required autocomplete="off"
+                            class="w-full bg-rose-950/70 border border-rose-500/30 rounded-xl px-4 py-3 text-rose-100 focus:outline-none focus:border-amber-300 transition"
+                            placeholder="اكتبي اللقب هنا...">
+                        <i class="fa-solid fa-crown absolute left-3.5 top-3.5 text-amber-300/80"></i>
+                    </div>
+                </div>
+                <div>
+                    <label for="password-input" class="block text-xs text-rose-200 mb-1.5 mr-1">كلمة المرور</label>
+                    <div class="relative">
+                        <input type="password" id="password-input" required autocomplete="off"
+                            class="w-full bg-rose-950/70 border border-rose-500/30 rounded-xl px-4 py-3 text-rose-100 focus:outline-none focus:border-amber-300 transition"
+                            placeholder="••••••••">
+                        <button type="button" onclick="togglePassword('password-input', 'eye-icon')" aria-label="إظهار أو إخفاء كلمة المرور"
+                            class="absolute left-3.5 top-3.5 text-rose-300/80 hover:text-amber-200 transition">
+                            <i id="eye-icon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="login-error" class="text-amber-300 text-xs text-center hidden font-semibold">
+                    الاسم أو كلمة المرور مش مظبوطين يا روحي.. جربي تاني بحب ❤️
+                </p>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 text-white font-bold text-lg shadow-lg shadow-rose-600/30 hover:opacity-95 active:scale-[0.98] transition">
+                    دخول لقلبي ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. شاشة المظروف التفاعلي الترحيبي -->
+    <div id="envelope-screen" class="fixed inset-0 z-30 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="text-center space-y-6 max-w-sm w-full">
+            <div onclick="openEnvelope()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') openEnvelope()"
+                class="cursor-pointer group relative mx-auto w-64 h-44 bg-gradient-to-br from-rose-600 via-rose-700 to-rose-900 rounded-2xl shadow-2xl flex items-center justify-center border-2 border-amber-300/50 hover:scale-105 transition duration-300">
+                <div class="text-center space-y-2 px-4">
+                    <i class="fa-solid fa-envelope-open-text text-5xl text-amber-300 group-hover:scale-110 transition"></i>
+                    <p class="font-serif-ar text-2xl font-bold text-white">رسالة لـ <span id="env-partner-name">أميرتي</span></p>
+                    <p class="text-xs text-rose-200/80">من <span id="env-sender-name">حبيبك</span></p>
+                </div>
+                <span class="absolute -top-3 -right-3 bg-gradient-to-r from-amber-300 to-amber-400 text-rose-950 text-xs font-extrabold px-3.5 py-1 rounded-full shadow">
+                    اضغطي للفتح 💌
+                </span>
+            </div>
+            <p class="text-rose-200/85 text-sm animate-bounce">افتحي المظروف وشوفي المفاجأة اللي مستنياكي ❤️</p>
+        </div>
+    </div>
+
+    <!-- 3. صفحة الهدية الرئيسية (وضع المشاهدة للزائر افتراضياً دون أزرار تعديل أو إضافة أو حذف) -->
+    <main id="main-content" class="hidden relative z-10 max-w-4xl mx-auto px-4 py-8 space-y-12 pb-16">
+
+        <!-- ترويسة ترحيبية للزائر -->
+        <header class="glass-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-heart text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-rose-100 text-sm sm:text-base">إلى <span id="header-partner" class="text-amber-200">أميرتي</span> ❤️</h2>
+                    <p class="text-xs text-rose-200/75">من <span id="header-sender">حبيبك</span> • مساحة حب خاصة بينا</p>
+                </div>
+            </div>
+            <span class="text-xs px-3 py-1.5 rounded-full bg-rose-950/80 border border-amber-300/25 text-amber-200/90 font-semibold">
+                <i class="fa-solid fa-sparkles ml-1"></i> هديتك الخاصة
+            </span>
+        </header>
+
+        <!-- قسم العنوان والعداد المباشر منذ 2026-11-01 -->
+        <section class="text-center space-y-6 py-2">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-rose-500/20 border border-amber-300/30 text-amber-200 text-xs font-bold">
+                ✨ من 1 نوفمبر 2026 وكل ثانية معاكي أغلى من اللي قبلها ✨
+            </div>
+            <h1 class="font-serif-ar text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-amber-200 to-rose-100 leading-tight">
+                حكايتنا اللي بدأت ومش هتنتهي
+            </h1>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto pt-2">
+                <div class="glass-card p-3 sm:p-4 rounded-2xl">
+                    <div id="days" class="text-2xl sm:text-4xl font-extrabold text-amber-300">0</div>
+                    <div class="text-xs text-rose-200/80 mt-1">يوم</div>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-2xl">
+                    <div id="hours" class="text-2xl sm:text-4xl font-extrabold text-rose-300">0</div>
+                    <div class="text-xs text-rose-200/80 mt-1">ساعة</div>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-2xl">
+                    <div id="minutes" class="text-2xl sm:text-4xl font-extrabold text-amber-200">0</div>
+                    <div class="text-xs text-rose-200/80 mt-1">دقيقة</div>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-2xl">
+                    <div id="seconds" class="text-2xl sm:text-4xl font-extrabold text-rose-300">0</div>
+                    <div class="text-xs text-rose-200/80 mt-1">ثانية</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم رسالة الحب الدافئة -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <i class="fa-solid fa-quote-right text-5xl text-amber-300/15 absolute top-4 right-6"></i>
+            <h3 id="love-letter-heading" class="font-serif-ar text-2xl sm:text-3xl font-bold text-amber-200 mb-4">رسالة من قلبي ليكي 💌</h3>
+            <p id="love-letter-text" class="font-serif-ar text-xl sm:text-2xl leading-relaxed text-rose-100 whitespace-pre-line"></p>
+        </section>
+
+        <!-- قسم الذكريات الأربع الثابتة بالترتيب -->
+        <section class="space-y-6">
+            <div class="text-center sm:text-right">
+                <h3 class="font-serif-ar text-3xl font-bold text-rose-100">ذكرياتنا الغالية 📸</h3>
+                <p class="text-xs sm:text-sm text-amber-200/75 mt-1">كل لحظة عشناها سوا متسجلة في قلبي قبل عيني</p>
+            </div>
+            <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- بطاقات أسباب الحب التفاعلية (ليه بحبك) -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <h3 class="font-serif-ar text-3xl font-bold text-rose-100">ليه بحبك؟ ❤️</h3>
+                <p class="text-xs sm:text-sm text-rose-200/75 mt-1">اضغطي على كل بطاقة عشان تشوفي السبب</p>
+            </div>
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- سؤال صريح تفاعلي مع زر الهروب اللطيف -->
+        <section class="glass-card rounded-3xl p-8 text-center space-y-6 relative overflow-hidden">
+            <h3 class="font-serif-ar text-3xl font-bold text-amber-200">سؤال صريح.. بتحبيني قد إيه؟ 😍</h3>
+            <p id="question-response" class="text-rose-200 text-sm min-h-[1.5rem]">اختاري إجابة من الاتنين دول 👇</p>
+            <div class="flex items-center justify-center gap-4 pt-2 relative min-h-[68px]">
+                <button onclick="answerLots()" type="button"
+                    class="px-8 py-3 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold shadow-lg hover:scale-105 transition z-10">
+                    شوية كتيييير ❤️
+                </button>
+                <button id="no-btn" type="button" onmouseover="moveNoButton()" ontouchstart="moveNoButton()" onclick="moveNoButton()"
+                    class="px-6 py-3 rounded-full bg-rose-950/90 border border-rose-500/40 text-rose-200 text-sm font-bold transition-all duration-150">
+                    شوية صغيرين 🤏
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 4. تذييل المالك (مخفي في نسخ المشاهدة المخصصة للآخرين) -->
+    <footer id="owner-footer" class="relative z-10 max-w-4xl mx-auto px-4 pb-10 pt-2 text-center">
+        <button id="owner-trigger-btn" type="button" onclick="openOwnerAuthModal()"
+            class="text-xs text-rose-200/35 hover:text-amber-200/85 transition px-4 py-1.5 rounded-full border border-rose-500/15 hover:border-amber-300/30">
+            دخول المالك
+        </button>
+
+        <!-- لوحة تحكم المالك الكاملة -->
+        <div id="owner-panel" class="hidden mt-6 text-right glass-card rounded-3xl p-6 sm:p-8 border border-amber-300/35 space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rose-500/25 pb-4">
+                <div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 font-bold">وضع تحكم المالك مفعل</span>
+                    <h3 class="font-serif-ar text-2xl font-bold text-rose-100 mt-1">تعديل وتخصيص الهدية بسهولة</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportViewerOnlyHTML()"
+                        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>تحميل نسخة جاهزة للإرسال (للمشاهدة فقط)</span>
+                    </button>
+                    <button type="button" onclick="exitOwnerMode()"
+                        class="px-3.5 py-2.5 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-500/30 transition">
+                        خروج من وضع المالك
+                    </button>
+                </div>
+            </div>
+
+            <!-- إعدادات الدخول والأسماء والتاريخ والرسالة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">اسم المستخدم للزائر (المشاهدة)</label>
+                    <input type="text" id="owner-auth-user" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">كلمة المرور للزائر (المشاهدة)</label>
+                    <input type="text" id="owner-auth-pass" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">اسمك (المرسل)</label>
+                    <input type="text" id="owner-sender" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">اسمها (المستلم)</label>
+                    <input type="text" id="owner-partner" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">تاريخ بداية العلاقة</label>
+                    <input type="date" id="owner-start-date" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-rose-200 mb-1">رمز تحكم المالك السري (PIN)</label>
+                    <input type="text" id="owner-secret-code" class="w-full bg-rose-950/80 border border-amber-300/30 rounded-xl px-3.5 py-2.5 text-amber-200">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs text-rose-200 mb-1">عنوان رسالة الحب</label>
+                    <input type="text" id="owner-letter-title" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs text-rose-200 mb-1">رسالة الحب الدافئة</label>
+                    <textarea id="owner-letter" rows="4" class="w-full bg-rose-950/80 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-white leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <!-- إدارة الذكريات والصور وترتيبها -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-bold text-base text-amber-200">إدارة الذكريات والصور وترتيبها</h4>
+                    <button type="button" onclick="ownerAddMemory()"
+                        class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة ذكرى جديدة</span>
+                    </button>
+                </div>
+                <div id="owner-memories-editor" class="space-y-4"></div>
+            </div>
+
+            <!-- إدارة بطاقات أسباب الحب -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-bold text-base text-amber-200">إدارة أسباب الحب</h4>
+                    <button type="button" onclick="ownerAddReason()"
+                        class="px-3.5 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة سبب جديد</span>
+                    </button>
+                </div>
+                <div id="owner-reasons-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- أزرار حفظ التعديلات وتصدير نسخة المشاهدة -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-rose-500/25">
+                <button type="button" onclick="exportViewerOnlyHTML()"
+                    class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg transition">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>تحميل نسخة جاهزة للإرسال (للمشاهدة فقط)</span>
+                </button>
+                <button type="button" onclick="saveOwnerSettings()"
+                    class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white font-bold text-sm shadow-lg hover:opacity-95 transition">
+                    حفظ التعديلات في المتصفح ✨
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة إدخال رمز تحكم المالك -->
+    <div id="owner-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div id="owner-auth-card" class="glass-card w-full max-w-sm rounded-3xl p-6 text-center space-y-5 border border-amber-300/30">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/15 border border-amber-300/35 flex items-center justify-center text-amber-300">
+                <i class="fa-solid fa-shield-halved text-2xl"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-rose-100">دخول المالك</h3>
+                <p class="text-xs text-rose-200/75 mt-1">أدخل رمز التحكم الخاص بالمالك (الافتراضي: ADMIN2026 أو 2026)</p>
+            </div>
+            <form onsubmit="verifyOwnerCode(event)" class="space-y-4">
+                <div class="relative">
+                    <input type="password" id="owner-code-input" required
+                        class="w-full bg-rose-950/80 border border-rose-500/35 rounded-xl px-4 py-3 text-center text-white focus:outline-none focus:border-amber-300"
+                        placeholder="ADMIN2026">
+                    <button type="button" onclick="togglePassword('owner-code-input', 'owner-eye-icon')" aria-label="إظهار أو إخفاء رمز التحكم"
+                        class="absolute left-3.5 top-3.5 text-rose-300/80 hover:text-amber-200">
+                        <i id="owner-eye-icon" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <p id="owner-code-error" class="text-xs text-amber-300 hidden">رمز التحكم غير صحيح!</p>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeOwnerAuthModal()" class="flex-1 py-2.5 rounded-xl bg-rose-950 text-rose-200 text-xs font-bold">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white text-xs font-bold shadow">
+                        تأكيد الدخول
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * حالة التحكم في وضع المالك:
+         * isOwnerMode = false افتراضياً لضمان تجربة مشاهدة فقط للزائر دون أي أزرار تعديل أو إضافة أو حذف أو تصدير.
+         */
+        let isOwnerMode = false;
+        let VIEWER_ONLY_MODE = /* VIEWER_ONLY_MODE_FLAG */ false /* VIEWER_ONLY_MODE_FLAG */;
+        let SHOW_OWNER_CONTROL = /* SHOW_OWNER_CONTROL_FLAG */ true /* SHOW_OWNER_CONTROL_FLAG */;
+
+        // البيانات الثابتة والافتراضية المدمجة مباشرة في الكود مع الذكريات الأربع بالترتيب
+        const embeddedGiftData = /* EMBEDDED_GIFT_DATA_START */ {
+            ownerCode: "ADMIN2026",
+            authUser: "أميرتي",
+            authPass: "1/11/2026",
+            sender: "حبيبك",
+            partner: "أميرتي",
+            startDate: "2026-11-01",
+            letterTitle: "رسالة من قلبي ليكي 💌",
+            letter: "من أول لحظة عرفتك فيها وحياتي بقى ليها معنى أجمل، بقيتي ضحكتي اللي بتهون أي تعب وبقيتي أماني وراحة قلبي.\n\nكل يوم بيعدي وإنتي معايا بحس إن ربنا رزقني بأغلى نعمة في الدنيا. بوعدك إني هفضل دايماً سندك وحبك اللي مش بيتغير مهما حصل.",
+            memories: [
+                {
+                    id: 1,
+                    date: "فرع اتصالات",
+                    title: "أول صدفة وأجمل بداية ❤️",
+                    desc: "اتقابلنا في فرع اتصالات ولحظة بسيطة جداً قلبت أيامي وبدأت أحلى حكاية دخلت قلبي من أوسع أبوابه.",
+                    image: "https://placehold.co/700x460/3a1226/fbbf24?text=أول+صدفة+في+فرع+اتصالات+❤️"
+                },
+                {
+                    id: 2,
+                    date: "خروجتنا سوا",
+                    title: "خروجتنا وضحكتنا سوا ✨",
+                    desc: "إيدي في إيدك وضحكتنا سوا اللي من القلب خلت كل خطوة وكل ثانية فرحة مالهاش زي.",
+                    image: "https://placehold.co/700x460/3a1226/fda4af?text=خروجتنا+وضحكتنا+سوا+✨"
+                },
+                {
+                    id: 3,
+                    date: "لحظة السفر",
+                    title: "أصعب وداع وأدفى حضن 🧳🤍",
+                    desc: "وقت السفر والشنطة جاهزة، حضنك وبوستك كانوا أدفى أمان في الدنيا وخلوني أخدك جوه قلبي في كل طريق.",
+                    image: "https://placehold.co/700x460/3a1226/fde68a?text=حضنك+وبوستك+وقت+السفر+🤍"
+                },
+                {
+                    id: 4,
+                    date: "من إيدك الحلوة",
+                    title: "أحلى أكل من إيدك 🍲❤️",
+                    desc: "أحلى أكلة معمولة بحبك واهتمامك، وكل لقمة أكلتها كانت مليانة دفء وحنية.",
+                    image: "https://placehold.co/700x460/3a1226/fb7185?text=أحلى+أكل+من+إيدك+🍲"
+                }
+            ],
+            reasons: [
+                {
+                    icon: "fa-face-smile-beam",
+                    title: "السبب الأول",
+                    text: "ضحكتك اللي بترد الروح وتنور أيامي كلها ❤️"
+                },
+                {
+                    icon: "fa-hand-holding-heart",
+                    title: "السبب التاني",
+                    text: "حنيتك واهتمامك اللي بيحسسوني إني أملك الدنيا 🤍"
+                },
+                {
+                    icon: "fa-infinity",
+                    title: "السبب التالت",
+                    text: "إنك سكني وأماني ورفيقة عمري اللي اخترتها لآخر العمر 💍"
+                }
+            ]
+        } /* EMBEDDED_GIFT_DATA_END */;
+
+        // حالة التطبيق الحالية
+        let giftState = JSON.parse(JSON.stringify(embeddedGiftData));
+
+        // إعدادات التخزين المحلي وقاعدة بيانات IndexedDB
+        const DB_NAME = "RomanticGiftOwnerDB_v2";
+        const STORE_NAME = "giftStore";
+        const LOCAL_STORAGE_KEY = "romantic_gift_owner_state_v2";
+
+        function openOwnerDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error("IndexedDB غير مدعوم"));
+                    return;
+                }
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = (event) => resolve(event.target.result);
+                request.onerror = (event) => reject(event.target.error);
+            });
+        }
+
+        function applyLoadedState(candidate) {
+            if (!candidate || typeof candidate !== "object") return;
+            giftState = Object.assign({}, JSON.parse(JSON.stringify(embeddedGiftData)), candidate);
+            if (!Array.isArray(giftState.memories) || giftState.memories.length === 0) {
+                giftState.memories = JSON.parse(JSON.stringify(embeddedGiftData.memories));
+            }
+            if (!Array.isArray(giftState.reasons) || giftState.reasons.length === 0) {
+                giftState.reasons = JSON.parse(JSON.stringify(embeddedGiftData.reasons));
+            }
+        }
+
+        async function saveOwnerDraftToDB() {
+            if (VIEWER_ONLY_MODE) return;
+            try {
+                window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(giftState));
+            } catch (err) {
+                console.warn("تعذر الحفظ في LocalStorage (قد يكون بسبب حجم الصور):", err);
+            }
+            try {
+                const db = await openOwnerDB();
+                const tx = db.transaction(STORE_NAME, "readwrite");
+                tx.objectStore(STORE_NAME).put(giftState, "savedGift");
+            } catch (err) {
+                console.warn("تعذر الحفظ في IndexedDB:", err);
+            }
+        }
+
+        async function loadSavedDraftFromDB() {
+            // في نسخة المشاهدة المخصصة للآخرين، نعتمد على البيانات المدمجة مباشرة لضمان ثبات العرض للزائر
+            if (VIEWER_ONLY_MODE) return;
+            try {
+                const rawLocal = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (rawLocal) {
+                    applyLoadedState(JSON.parse(rawLocal));
+                }
+            } catch (err) {
+                console.warn("تعذر قراءة LocalStorage:", err);
+            }
+            try {
+                const db = await openOwnerDB();
+                await new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, "readonly");
+                    const req = tx.objectStore(STORE_NAME).get("savedGift");
+                    req.onsuccess = () => {
+                        if (req.result && typeof req.result === "object") {
+                            applyLoadedState(req.result);
+                        }
+                        resolve();
+                    };
+                    req.onerror = () => resolve();
+                });
+            } catch (err) {
+                console.warn("تعذر قراءة البيانات المحفوظة من IndexedDB:", err);
+            }
+        }
+
+        // توحيد النصوص والأرقام العربية وتحويلها وتجاهل المسافات الزائدة لتسهيل الدخول
+        function normalizeInput(value) {
+            const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+            const easternDigits = "۰۱۲۳۴۵۶۷۸۹";
+            return String(value || "")
+                .trim()
+                .replace(/[أإآ]/g, "ا")
+                .replace(/ى/g, "ي")
+                .replace(/[٠-٩]/g, (d) => String(arabicDigits.indexOf(d)))
+                .replace(/[۰-۹]/g, (d) => String(easternDigits.indexOf(d)))
+                .replace(/[-.]/g, "/")
+                .replace(/\s+/g, "")
+                .toLowerCase();
+        }
+
+        // التحقق من بيانات تسجيل دخول الزائر
+        function handleLogin(event) {
+            event.preventDefault();
+            const enteredUser = normalizeInput(document.getElementById("username-input").value);
+            const enteredPass = normalizeInput(document.getElementById("password-input").value);
+
+            const configuredUser = normalizeInput(giftState.authUser);
+            const configuredPass = normalizeInput(giftState.authPass);
+
+            const allowedUsers = Array.from(new Set([configuredUser, "اميرتي", "mylove"]));
+            const allowedPasses = Array.from(new Set([
+                configuredPass,
+                "1/11/2026",
+                "01/11/2026",
+                "1/11/26",
+                "01/11/26"
+            ]));
+
+            if (allowedUsers.includes(enteredUser) && allowedPasses.includes(enteredPass)) {
+                document.getElementById("login-error").classList.add("hidden");
+                document.getElementById("login-screen").classList.add("hidden");
+                const envelopeScreen = document.getElementById("envelope-screen");
+                envelopeScreen.classList.remove("hidden");
+                envelopeScreen.classList.add("flex");
+                spawnFloatingHearts(18);
+            } else {
+                const errorEl = document.getElementById("login-error");
+                const cardEl = document.getElementById("login-card");
+                errorEl.classList.remove("hidden");
+                cardEl.classList.remove("shake");
+                void cardEl.offsetWidth;
+                cardEl.classList.add("shake");
+            }
+        }
+
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        // فتح المظروف والانتقال إلى صفحة الهدية الرئيسية مع قلوب متطايرة
+        function openEnvelope() {
+            const envelopeScreen = document.getElementById("envelope-screen");
+            envelopeScreen.classList.add("hidden");
+            envelopeScreen.classList.remove("flex");
+            document.getElementById("main-content").classList.remove("hidden");
+            spawnFloatingHearts(28);
+        }
+
+        // عرض المحتوى للزائر دون أي أزرار تعديل أو إضافة أو حذف
+        function renderViewerContent() {
+            document.getElementById("env-partner-name").textContent = giftState.partner || "أميرتي";
+            document.getElementById("env-sender-name").textContent = giftState.sender || "حبيبك";
+            document.getElementById("header-partner").textContent = giftState.partner || "أميرتي";
+            document.getElementById("header-sender").textContent = giftState.sender || "حبيبك";
+            document.getElementById("love-letter-heading").textContent = giftState.letterTitle || "رسالة من قلبي ليكي 💌";
+            document.getElementById("love-letter-text").textContent = giftState.letter || "";
+
+            const grid = document.getElementById("memories-grid");
+            grid.innerHTML = (giftState.memories || []).map((mem) => `
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-56 sm:h-60 bg-rose-950/80 overflow-hidden">
+                        <img src="${escapeAttr(mem.image)}" alt="${escapeAttr(mem.title)}"
+                            onerror="this.src='https://placehold.co/700x460/3a1226/fbbf24?text=ذكرى+جميلة+❤️'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 bg-black/65 backdrop-blur-md text-amber-200 text-xs font-bold px-3 py-1 rounded-full border border-amber-300/30">
+                            ${escapeHTML(mem.date || "ذكرى")}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-center space-y-2">
+                        <h4 class="font-serif-ar text-2xl font-bold text-amber-100">${escapeHTML(mem.title || "")}</h4>
+                        <p class="text-sm text-rose-100/85 leading-relaxed">${escapeHTML(mem.desc || "")}</p>
+                    </div>
+                </article>
+            `).join("");
+
+            const reasonsGrid = document.getElementById("reasons-grid");
+            reasonsGrid.innerHTML = (giftState.reasons || []).map((reason) => `
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <i class="fa-solid ${escapeAttr(reason.icon || "fa-heart")} text-4xl text-amber-300 mb-3"></i>
+                            <h4 class="font-bold text-lg text-rose-100">${escapeHTML(reason.title || "سبب بحبك")}</h4>
+                            <span class="text-xs text-rose-200/70 mt-1">اضغطي للقلب ✨</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-700 to-rose-950 border border-amber-300/40">
+                            <p class="font-serif-ar text-xl font-bold text-amber-100">${escapeHTML(reason.text || "")}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // تحديث العداد المباشر بالأيام والساعات والدقائق والثواني
+        function updateRelationshipCounter() {
+            const rawDate = giftState.startDate || "2026-11-01";
+            const startDate = new Date(rawDate + "T00:00:00");
+            const now = new Date();
+            const diffMs = Math.max(0, now.getTime() - startDate.getTime());
+
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+        }
+
+        // تحريك زر "شوية صغيرين" الهارب عند الاقتراب أو اللمس أو النقر
+        function moveNoButton() {
+            const btn = document.getElementById("no-btn");
+            const randomX = Math.round((Math.random() - 0.5) * 190);
+            const randomY = Math.round((Math.random() - 0.5) * 90);
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            document.getElementById("question-response").textContent = "شوية صغيرين إيه بس.. ده شوية كتيييير بكتير ❤️😂";
+        }
+
+        function answerLots() {
+            document.getElementById("question-response").textContent = "وأنا بحبك شوية كتيييير مالهمش نهاية يا أحلى أميرة في الدنيا 🥰💍";
+            spawnFloatingHearts(20);
+        }
+
+        // ------------------ دوال وضع تحكم المالك ------------------
+        function applyOwnerFooterVisibility() {
+            const footer = document.getElementById("owner-footer");
+            if (VIEWER_ONLY_MODE || !SHOW_OWNER_CONTROL) {
+                isOwnerMode = false;
+                footer.classList.add("hidden");
+            } else {
+                footer.classList.remove("hidden");
+            }
+        }
+
+        function openOwnerAuthModal() {
+            if (VIEWER_ONLY_MODE || !SHOW_OWNER_CONTROL) return;
+            if (isOwnerMode) {
+                showOwnerEditorPanel();
+                return;
+            }
+            document.getElementById("owner-code-input").value = "";
+            document.getElementById("owner-code-error").classList.add("hidden");
+            const modal = document.getElementById("owner-auth-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeOwnerAuthModal() {
+            const modal = document.getElementById("owner-auth-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function verifyOwnerCode(event) {
+            event.preventDefault();
+            const enteredCode = document.getElementById("owner-code-input").value.trim().toUpperCase();
+            const expectedCode = String(giftState.ownerCode || "ADMIN2026").trim().toUpperCase();
+            const validCodes = Array.from(new Set([expectedCode, "ADMIN2026", "2026"]));
+
+            if (validCodes.includes(enteredCode)) {
+                isOwnerMode = true;
+                closeOwnerAuthModal();
+                showOwnerEditorPanel();
+                showToast("مرحباً بك في وضع تحكم المالك ✨");
+            } else {
+                document.getElementById("owner-code-error").classList.remove("hidden");
+                const card = document.getElementById("owner-auth-card");
+                card.classList.remove("shake");
+                void card.offsetWidth;
+                card.classList.add("shake");
+            }
+        }
+
+        function showOwnerEditorPanel() {
+            if (!isOwnerMode) return;
+            document.getElementById("owner-auth-user").value = giftState.authUser || "";
+            document.getElementById("owner-auth-pass").value = giftState.authPass || "";
+            document.getElementById("owner-sender").value = giftState.sender || "";
+            document.getElementById("owner-partner").value = giftState.partner || "";
+            document.getElementById("owner-start-date").value = giftState.startDate || "2026-11-01";
+            document.getElementById("owner-secret-code").value = giftState.ownerCode || "ADMIN2026";
+            document.getElementById("owner-letter-title").value = giftState.letterTitle || "رسالة من قلبي ليكي 💌";
+            document.getElementById("owner-letter").value = giftState.letter || "";
+
+            renderOwnerMemoriesEditor();
+            renderOwnerReasonsEditor();
+            const panel = document.getElementById("owner-panel");
+            panel.classList.remove("hidden");
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function exitOwnerMode() {
+            isOwnerMode = false;
+            document.getElementById("owner-panel").classList.add("hidden");
+            showToast("تم إغلاق وضع المالك (وضع المشاهدة فقط)");
+        }
+
+        function renderOwnerMemoriesEditor() {
+            const container = document.getElementById("owner-memories-editor");
+            container.innerHTML = (giftState.memories || []).map((mem, idx) => `
+                <div class="p-4 rounded-2xl bg-rose-950/60 border border-rose-500/25 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <div class="sm:col-span-3 space-y-2">
+                        <img src="${escapeAttr(mem.image)}" alt="${escapeAttr(mem.title)}"
+                            onerror="this.src='https://placehold.co/400x260/3a1226/fbbf24?text=ذكرى+❤️'"
+                            class="w-full h-28 object-cover rounded-xl border border-amber-300/25">
+                        <label class="block w-full text-center cursor-pointer py-1.5 px-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-upload ml-1"></i> اختيار صورة
+                            <input type="file" accept="image/*" class="hidden" onchange="handleOwnerMemoryImage(event, ${idx})">
+                        </label>
+                    </div>
+                    <div class="sm:col-span-8 space-y-2.5 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-rose-200/80 mb-1">وسم / وقت الذكرى</label>
+                                <input type="text" value="${escapeAttr(mem.date)}" oninput="updateOwnerMemoryField(${idx}, 'date', this.value)"
+                                    class="w-full bg-black/40 border border-rose-500/30 rounded-lg px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-rose-200/80 mb-1">عنوان الذكرى</label>
+                                <input type="text" value="${escapeAttr(mem.title)}" oninput="updateOwnerMemoryField(${idx}, 'title', this.value)"
+                                    class="w-full bg-black/40 border border-rose-500/30 rounded-lg px-3 py-2 text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-rose-200/80 mb-1">الكلام الرومانسي تحت الصورة</label>
+                            <textarea rows="2" oninput="updateOwnerMemoryField(${idx}, 'desc', this.value)"
+                                class="w-full bg-black/40 border border-rose-500/30 rounded-lg px-3 py-2 text-white leading-relaxed">${escapeHTML(mem.desc)}</textarea>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-1 flex sm:flex-col items-center justify-center gap-1.5">
+                        ${idx > 0 ? `
+                            <button type="button" onclick="ownerMoveMemory(${idx}, -1)" title="تحريك لأعلى"
+                                class="p-2 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-rose-100 text-xs transition">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </button>
+                        ` : ""}
+                        ${idx < giftState.memories.length - 1 ? `
+                            <button type="button" onclick="ownerMoveMemory(${idx}, 1)" title="تحريك لأسفل"
+                                class="p-2 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-rose-100 text-xs transition">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </button>
+                        ` : ""}
+                        ${giftState.memories.length > 1 ? `
+                            <button type="button" onclick="ownerDeleteMemory(${idx})" title="حذف الذكرى"
+                                class="p-2 rounded-lg bg-rose-900/70 hover:bg-rose-700 text-rose-200 text-xs transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        ` : ""}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function ownerMoveMemory(index, delta) {
+            const targetIndex = index + delta;
+            if (targetIndex < 0 || targetIndex >= giftState.memories.length) return;
+            const temp = giftState.memories[index];
+            giftState.memories[index] = giftState.memories[targetIndex];
+            giftState.memories[targetIndex] = temp;
+            renderOwnerMemoriesEditor();
+            renderViewerContent();
+            saveOwnerDraftToDB();
+        }
+
+        function updateOwnerMemoryField(index, field, value) {
+            if (!giftState.memories[index]) return;
+            giftState.memories[index][field] = value;
+        }
+
+        // ضغط الصورة وتحويلها إلى Base64 لضمان حفظها وتضمينها بسلاسة
+        function compressImageSrcToBase64(src, maxSize = 800, quality = 0.78) {
+            return new Promise((resolve) => {
+                if (!src || typeof src !== "string") {
+                    resolve(src || "");
+                    return;
+                }
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = function() {
+                    try {
+                        const canvas = document.createElement("canvas");
+                        let width = img.width || maxSize;
+                        let height = img.height || maxSize;
+                        if (width > maxSize || height > maxSize) {
+                            if (width > height) {
+                                height = Math.round((height * maxSize) / width);
+                                width = maxSize;
+                            } else {
+                                width = Math.round((width * maxSize) / height);
+                                height = maxSize;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    } catch (err) {
+                        resolve(src);
+                    }
+                };
+                img.onerror = function() {
+                    resolve(src);
+                };
+                img.src = src;
+            });
+        }
+
+        function handleOwnerMemoryImage(event, index) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const compressed = await compressImageSrcToBase64(e.target.result, 850, 0.8);
+                giftState.memories[index].image = compressed;
+                renderOwnerMemoriesEditor();
+                renderViewerContent();
+                saveOwnerDraftToDB();
+                showToast("تم تحديث صورة الذكرى وحفظها ❤️");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function ownerAddMemory() {
+            giftState.memories.push({
+                id: Date.now(),
+                date: "ذكرى جديدة",
+                title: "لحظة حلوة مع بعض ❤️",
+                desc: "اكتب هنا كلاماً رومانسياً جميلاً يعبر عن هذه الذكرى.",
+                image: "https://placehold.co/700x460/3a1226/fbbf24?text=ذكرى+جديدة+❤️"
+            });
+            renderOwnerMemoriesEditor();
+            renderViewerContent();
+            saveOwnerDraftToDB();
+            showToast("تمت إضافة ذكرى جديدة");
+        }
+
+        function ownerDeleteMemory(index) {
+            if (giftState.memories.length <= 1) return;
+            giftState.memories.splice(index, 1);
+            renderOwnerMemoriesEditor();
+            renderViewerContent();
+            saveOwnerDraftToDB();
+            showToast("تم حذف الذكرى");
+        }
+
+        function renderOwnerReasonsEditor() {
+            const container = document.getElementById("owner-reasons-editor");
+            container.innerHTML = (giftState.reasons || []).map((reason, idx) => `
+                <div class="p-3.5 rounded-2xl bg-rose-950/60 border border-rose-500/25 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${escapeAttr(reason.title)}" oninput="updateOwnerReasonField(${idx}, 'title', this.value)"
+                            class="flex-1 bg-black/40 border border-rose-500/30 rounded-lg px-3 py-1.5 text-amber-200 font-bold"
+                            placeholder="عنوان السبب">
+                        ${giftState.reasons.length > 1 ? `
+                            <button type="button" onclick="ownerDeleteReason(${idx})" title="حذف السبب"
+                                class="px-2.5 py-1.5 rounded-lg bg-rose-900/70 hover:bg-rose-700 text-rose-200 transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        ` : ""}
+                    </div>
+                    <input type="text" value="${escapeAttr(reason.text)}" oninput="updateOwnerReasonField(${idx}, 'text', this.value)"
+                        class="w-full bg-black/40 border border-rose-500/30 rounded-lg px-3 py-2 text-white"
+                        placeholder="نص السبب">
+                </div>
+            `).join("");
+        }
+
+        function updateOwnerReasonField(index, field, value) {
+            if (!giftState.reasons[index]) return;
+            giftState.reasons[index][field] = value;
+        }
+
+        function ownerAddReason() {
+            giftState.reasons.push({
+                icon: "fa-heart",
+                title: "سبب جديد",
+                text: "عشان وجودك في حياتي بيخلي كل حاجة أحلى ❤️"
+            });
+            renderOwnerReasonsEditor();
+            renderViewerContent();
+            saveOwnerDraftToDB();
+        }
+
+        function ownerDeleteReason(index) {
+            if (giftState.reasons.length <= 1) return;
+            giftState.reasons.splice(index, 1);
+            renderOwnerReasonsEditor();
+            renderViewerContent();
+            saveOwnerDraftToDB();
+        }
+
+        function collectOwnerFormValues() {
+            giftState.authUser = document.getElementById("owner-auth-user").value.trim() || "أميرتي";
+            giftState.authPass = document.getElementById("owner-auth-pass").value.trim() || "1/11/2026";
+            giftState.sender = document.getElementById("owner-sender").value.trim() || "حبيبك";
+            giftState.partner = document.getElementById("owner-partner").value.trim() || "أميرتي";
+            giftState.startDate = document.getElementById("owner-start-date").value || "2026-11-01";
+            giftState.ownerCode = document.getElementById("owner-secret-code").value.trim() || "ADMIN2026";
+            giftState.letterTitle = document.getElementById("owner-letter-title").value.trim() || "رسالة من قلبي ليكي 💌";
+            giftState.letter = document.getElementById("owner-letter").value;
+        }
+
+        function saveOwnerSettings() {
+            collectOwnerFormValues();
+            renderViewerContent();
+            updateRelationshipCounter();
+            saveOwnerDraftToDB();
+            showToast("تم حفظ التعديلات في المتصفح بنجاح ✨");
+        }
+
+        // تحضير نسخة من البيانات مع تضمين الصور المضغوطة بصيغة Base64 داخل الملف المصدر
+        async function buildExportStateWithEmbeddedImages() {
+            const exportCopy = JSON.parse(JSON.stringify(giftState));
+            const domImgs = Array.from(document.querySelectorAll("#memories-grid img"));
+
+            for (let i = 0; i < (exportCopy.memories || []).length; i++) {
+                const mem = exportCopy.memories[i];
+                let candidateSrc = mem.image || "";
+                if (!candidateSrc && domImgs[i] && domImgs[i].src) {
+                    candidateSrc = domImgs[i].src;
+                }
+                if (candidateSrc) {
+                    mem.image = await compressImageSrcToBase64(candidateSrc, 760, 0.75);
+                }
+            }
+            return exportCopy;
+        }
+
+        // بناء ملف HTML مستقل ومثبت بالبيانات والصور المدمجة
+        function buildStandaloneHTML(options, stateToEmbed) {
+            const { viewerOnly, showOwnerControl } = options;
+            const serialized = JSON.stringify(stateToEmbed || giftState);
+            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+            html = html.replace(/id="owner-panel" class="([^"]*)"/, 'id="owner-panel" class="hidden mt-6 text-right glass-card rounded-3xl p-6 sm:p-8 border border-amber-300/35 space-y-8"');
+            html = html.replace(/id="owner-auth-modal" class="([^"]*)"/, 'id="owner-auth-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-sm"');
+            html = html.replace(/id="login-screen" class="([^"]*)"/, 'id="login-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"');
+            html = html.replace(/id="envelope-screen" class="([^"]*)"/, 'id="envelope-screen" class="fixed inset-0 z-30 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"');
+            html = html.replace(/id="main-content" class="([^"]*)"/, 'id="main-content" class="hidden relative z-10 max-w-4xl mx-auto px-4 py-8 space-y-12 pb-16"');
+
+            html = html.replace(
+                /\/\* VIEWER_ONLY_MODE_FLAG \*\/[\s\S]*?\/\* VIEWER_ONLY_MODE_FLAG \*\//,
+                `/* VIEWER_ONLY_MODE_FLAG */ ${Boolean(viewerOnly)} /* VIEWER_ONLY_MODE_FLAG */`
+            );
+            html = html.replace(
+                /\/\* SHOW_OWNER_CONTROL_FLAG \*\/[\s\S]*?\/\* SHOW_OWNER_CONTROL_FLAG \*\//,
+                `/* SHOW_OWNER_CONTROL_FLAG */ ${Boolean(showOwnerControl)} /* SHOW_OWNER_CONTROL_FLAG */`
+            );
+            html = html.replace(
+                /\/\* EMBEDDED_GIFT_DATA_START \*\/[\s\S]*?\/\* EMBEDDED_GIFT_DATA_END \*\//,
+                `/* EMBEDDED_GIFT_DATA_START */ ${serialized} /* EMBEDDED_GIFT_DATA_END */`
+            );
+
+            return html;
+        }
+
+        function triggerHTMLDownload(htmlContent, filename) {
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // تصدير نسخة مشاهدة نظيفة للزائر دون أزرار التحكم مع تضمين الصور
+        async function exportViewerOnlyHTML() {
+            if (isOwnerMode) {
+                collectOwnerFormValues();
+            }
+            renderViewerContent();
+            await saveOwnerDraftToDB();
+            showToast("جاري تجهيز الصور ودمجها في النسخة النهائية...");
+            const embeddedState = await buildExportStateWithEmbeddedImages();
+            const viewerHTML = buildStandaloneHTML({ viewerOnly: true, showOwnerControl: false }, embeddedState);
+            triggerHTMLDownload(viewerHTML, "هدية_أميرتي_للمشاهدة_فقط.html");
+            showToast("تم تحميل نسخة المشاهدة فقط الجاهزة للإرسال 🎁");
+        }
+
+        // دوال مساعدة لتأمين النصوص وتوليد القلوب العائمة
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escapeAttr(str) {
+            return escapeHTML(str);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3000);
+        }
+
+        function spawnFloatingHearts(count) {
+            const container = document.getElementById("hearts-container");
+            const icons = ["❤️", "💖", "✨", "🤍"];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("span");
+                heart.className = "floating-heart";
+                heart.textContent = icons[i % icons.length];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 14 + 14) + "px";
+                heart.style.animationDuration = (Math.random() * 4 + 4.5) + "s";
+                heart.style.animationDelay = (Math.random() * 1.2) + "s";
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 9500);
+            }
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.addEventListener("DOMContentLoaded", async () => {
+            try {
+                await loadSavedDraftFromDB();
+                renderViewerContent();
+                applyOwnerFooterVisibility();
+                updateRelationshipCounter();
+                spawnFloatingHearts(10);
+
+                setInterval(updateRelationshipCounter, 1000);
+                setInterval(() => spawnFloatingHearts(5), 5500);
+            } catch (err) {
+                console.error("خطأ أثناء تهيئة الصفحة:", err);
+            }
+        });
+    </script>
+</body>
+</html>
+```
